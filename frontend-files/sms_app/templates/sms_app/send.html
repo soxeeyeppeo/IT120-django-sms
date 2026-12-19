@@ -1,0 +1,42 @@
+{% extends "sms_app/base.html" %}
+{% load static %}
+
+{% block title %}Send SMS{% endblock %}
+
+{% block content %}
+  <h1>Send an SMS</h1>
+
+  <form method="post" id="sms-form" class="card" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-error" role="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="field{% if form.recipient.errors %} has-error{% endif %}">
+      <label for="{{ form.recipient.id_for_label }}">{{ form.recipient.label }}</label>
+      {{ form.recipient }}
+      <p class="hint" id="recipient-hint">{{ form.recipient.help_text }}</p>
+      {% for error in form.recipient.errors %}
+        <p class="error" id="recipient-error">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+    <div class="field{% if form.message.errors %} has-error{% endif %}">
+      <label for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
+      {{ form.message }}
+      <p class="counter" id="counter" aria-live="polite" data-limit="1600">
+        0 / 1600 characters
+      </p>
+      {% for error in form.message.errors %}
+        <p class="error" id="message-error">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+    <button type="submit" class="button" id="send-button">Send SMS</button>
+  </form>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'sms_app/js/counter.js' %}"></script>
+{% endblock %}
