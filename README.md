@@ -91,13 +91,40 @@ Then open:
 With a Twilio trial account, messages can only be sent to phone numbers that are verified
 in the Twilio console.
 
-## Configuration
+## Technologies and Dependencies
 
-_TODO (Member 3): explain each variable in `.env.example`._
+- Python 3.12 or newer
+- Django
+- Twilio Python SDK
+- python-dotenv
+- Requests
+- SQLite
+
+## Twilio Configuration
+
+1. Create or sign in to a Twilio account.
+2. Find the Account SID and Auth Token in the Twilio Console. Keep both private.
+3. Get a Twilio sender number and copy it in E.164 format.
+4. With a trial account, verify the recipient before any live test.
+5. Check whether the Twilio account can send SMS to Philippine phone numbers.
+6. Copy `.env.example` to `.env` and fill in the values yourself.
+7. Never place real credentials in source code or screenshots.
+8. Send no live SMS until the group owner explicitly requests testing to a verified recipient.
+
+When Twilio accepts a message, the app records status `submitted`. It does not claim final
+handset delivery.
 
 ## Running the Tests
 
-_TODO (Member 3): `python manage.py test` and what the tests cover._
+Run:
+
+```powershell
+python manage.py test
+```
+
+The tests mock Twilio and do not send real SMS messages. They cover valid and invalid
+form input, missing and wrong credentials, provider rejection, network timeout and
+successful submission. No live SMS test has been performed yet.
 
 ## Screenshots
 
