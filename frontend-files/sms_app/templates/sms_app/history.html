@@ -1,0 +1,43 @@
+{% extends "sms_app/base.html" %}
+
+{% block title %}History{% endblock %}
+
+{% block content %}
+  <h1>Message history</h1>
+
+  {% if message_list %}
+    <div class="table-wrap">
+      <table>
+        <caption class="visually-hidden">Messages, newest first</caption>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Recipient</th>
+            <th scope="col">Message</th>
+            <th scope="col">Status</th>
+            <th scope="col">Error</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in message_list %}
+            <tr>
+              <td data-label="Date">{{ item.created_at|date:"Y-m-d H:i" }}</td>
+              <td data-label="Recipient">{{ item.recipient }}</td>
+              <td data-label="Message" class="body-cell">{{ item.body|linebreaksbr }}</td>
+              <td data-label="Status">
+                <span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span>
+              </td>
+              <td data-label="Error">{{ item.error_message|default:"—" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">"Submitted" means the message was accepted for sending. It does not confirm delivery to the phone.</p>
+  {% else %}
+    <div class="card empty">
+      <p>No messages yet.</p>
+      <p><a href="{% url 'send' %}">Send your first SMS</a></p>
+    </div>
+  {% endif %}
+{% endblock %}
