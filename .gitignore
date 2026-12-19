@@ -1,0 +1,12 @@
+# Secrets: never commit real credentials
+.env
+
+# Virtual environment
+venv/
+
+# Local development database
+db.sqlite3
+
+# Python bytecode
+__pycache__/
+*.pyc
