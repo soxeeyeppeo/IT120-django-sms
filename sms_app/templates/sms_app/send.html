@@ -1,0 +1,13 @@
+{# TEMPORARY PLACEHOLDER by Member 1. Member 2 owns this file. #}
+{% extends "sms_app/base.html" %}
+
+{% block title %}Send SMS{% endblock %}
+
+{% block content %}
+  <h1>Send SMS</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Send</button>
+  </form>
+{% endblock %}

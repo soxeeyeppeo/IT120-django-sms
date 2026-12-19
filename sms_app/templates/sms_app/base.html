@@ -1,0 +1,25 @@
+{# TEMPORARY PLACEHOLDER by Member 1. Member 2 owns this file. #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SMS Sender{% endblock %}</title>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'send' %}">Send</a> |
+    <a href="{% url 'history' %}">History</a>
+  </nav>
+
+  {% if messages %}
+    <ul>
+      {% for msg in messages %}
+        <li class="{{ msg.tags }}">{{ msg }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>

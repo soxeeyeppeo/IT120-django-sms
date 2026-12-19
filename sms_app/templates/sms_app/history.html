@@ -1,0 +1,24 @@
+{# TEMPORARY PLACEHOLDER by Member 1. Member 2 owns this file. #}
+{% extends "sms_app/base.html" %}
+
+{% block title %}Message History{% endblock %}
+
+{% block content %}
+  <h1>Message History</h1>
+  {% if message_list %}
+    <table>
+      <tr><th>Date</th><th>Recipient</th><th>Message</th><th>Status</th><th>Error</th></tr>
+      {% for m in message_list %}
+        <tr>
+          <td>{{ m.created_at }}</td>
+          <td>{{ m.recipient }}</td>
+          <td>{{ m.body }}</td>
+          <td>{{ m.get_status_display }}</td>
+          <td>{{ m.error_message }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No messages yet.</p>
+  {% endif %}
+{% endblock %}
