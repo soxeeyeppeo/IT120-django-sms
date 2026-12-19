@@ -27,24 +27,26 @@ load_dotenv(BASE_DIR / '.env')
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-# The real key comes from the DJANGO_SECRET_KEY environment variable.
+# The real key comes from the SECRET_KEY environment variable (see .env.example).
 # The fallback below is a placeholder for local development ONLY.
 SECRET_KEY = os.environ.get(
-    'DJANGO_SECRET_KEY',
+    'SECRET_KEY',
     'dev-only-insecure-key-do-not-use-in-production',
 )
 
 # SECURITY WARNING: don't run with debug turned on in production!
-# DEBUG is on unless DJANGO_DEBUG is set to "False".
-DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
+# DEBUG is on unless DEBUG is set to "False" in the environment.
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
 
-# Twilio credentials, read from environment variables (never hard-coded).
-TWILIO_ACCOUNT_SID = os.environ.get('TWILIO_ACCOUNT_SID', '')
-TWILIO_AUTH_TOKEN = os.environ.get('TWILIO_AUTH_TOKEN', '')
-TWILIO_PHONE_NUMBER = os.environ.get('TWILIO_PHONE_NUMBER', '')
+# TextBee SMS gateway credentials, read from environment variables (never hard-coded).
+# TEXTBEE_DEVICE_ID is optional: without it TextBee uses the account's default phone.
+# TEXTBEE_SIM_SLOT is optional: 0 = SIM 1, 1 = SIM 2 on a dual-SIM phone.
+TEXTBEE_API_KEY = os.environ.get('TEXTBEE_API_KEY', '')
+TEXTBEE_DEVICE_ID = os.environ.get('TEXTBEE_DEVICE_ID', '')
+TEXTBEE_SIM_SLOT = os.environ.get('TEXTBEE_SIM_SLOT', '')
 
 
 # Application definition
