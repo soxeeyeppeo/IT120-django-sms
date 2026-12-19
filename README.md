@@ -34,9 +34,9 @@ that the message was delivered to the phone.
 
 | Member | Name | Responsibilities |
 |---|---|---|
-| Member 1 | _[Name]_ | Backend and repository: project setup, settings, model, migrations, admin, URLs, views, requirements.txt, .gitignore, README skeleton |
-| Member 2 | _[Name]_ | Frontend: form validation (`forms.py`), templates, CSS, character counter script |
-| Member 3 | _[Name]_ | Twilio service (`services.py`), automated tests (`tests.py`), `.env.example` |
+| Member 1 | _[Ralph Dionson]_ | Backend and repository: project setup, settings, model, migrations, admin, URLs, views, requirements.txt, .gitignore, README skeleton |
+| Member 2 | _[Carl Ariza]_ | Frontend: form validation (`forms.py`), templates, CSS, character counter script |
+| Member 3 | _[Ted Theone Cabanete]_ | Twilio service (`services.py`), automated tests (`tests.py`), `.env.example` |
 
 ## Installation
 
